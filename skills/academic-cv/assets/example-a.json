@@ -1,0 +1,239 @@
+{
+  "name": {
+    "zh": "林一",
+    "en": "Yi Lin"
+  },
+  "contact": [
+    "yi.lin@example.com",
+    "+86 000 0000 0000",
+    {
+      "zh": "示例市",
+      "en": "Example City, China"
+    }
+  ],
+  "sections": [
+    {
+      "type": "interests",
+      "title": {
+        "zh": "研究兴趣",
+        "en": "Research Interests"
+      },
+      "text": {
+        "zh": "城市绿化与热环境；树荫的降温作用；低成本气温监测；环境数据分析",
+        "en": "Urban greening and thermal environments; cooling effects of tree shade; low-cost temperature monitoring; environmental data analysis"
+      }
+    },
+    {
+      "type": "education",
+      "title": {
+        "zh": "教育背景",
+        "en": "Education"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "示例大学",
+            "en": "Example University"
+          },
+          "role": {
+            "zh": "环境科学，理学学士",
+            "en": "BSc in Environmental Science"
+          },
+          "place": {
+            "zh": "示例市",
+            "en": "Example City, China"
+          },
+          "date": {
+            "zh": "2023.09 – 2027.06（预计）",
+            "en": "Sep 2023 – Jun 2027 (expected)"
+          },
+          "points": [
+            {
+              "zh": "均分：85/100",
+              "en": "Average mark: 85/100"
+            },
+            {
+              "zh": "毕业论文：《校园绿化与夏季气温》，导师：[[待补：导师姓名和职称]]",
+              "en": "Thesis: “Campus Tree Cover and Summer Temperature”; advisor: [[to add: advisor name and title]]"
+            },
+            {
+              "zh": "相关课程：环境监测（90）、应用统计（88）、生态学（87）、地理信息系统（86）",
+              "en": "Relevant courses: Environmental Monitoring (90), Applied Statistics (88), Ecology (87), Geographic Information Systems (86)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "title": {
+        "zh": "研究经历",
+        "en": "Research Experience"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "校园绿化与夏季气温（毕业论文）",
+            "en": "Campus Tree Cover and Summer Temperature (Undergraduate Thesis)"
+          },
+          "role": {
+            "zh": "独立研究，示例大学环境学院",
+            "en": "Independent researcher, School of Environment, Example University"
+          },
+          "date": {
+            "zh": "[[待补：起止时间]]",
+            "en": "[[to add: dates]]"
+          },
+          "points": [
+            {
+              "zh": "研究校园树荫多少与夏季午后气温的关系，比较树荫充足和树荫稀疏的两类地点。",
+              "en": "Examined how tree shade relates to summer afternoon temperature on campus, comparing well-shaded and sparsely shaded sites."
+            },
+            {
+              "zh": "选定 12 个监测点，自行安装温度计，夏季逐日记录气温。",
+              "en": "Selected 12 monitoring sites, installed thermometers and recorded temperatures daily through the summer."
+            },
+            {
+              "zh": "用 Excel 整理记录，在 R 中计算两类地点的平均温差并作图。",
+              "en": "Organised records in Excel; calculated and plotted mean temperature differences between site types in R."
+            },
+            {
+              "zh": "发现树荫充足的地点午后平均低约 2 °C，结果在学院海报展上展示。",
+              "en": "Found well-shaded sites about 2 °C cooler on average in the afternoon; presented results at a school poster session."
+            }
+          ]
+        },
+        {
+          "head": {
+            "zh": "居民用水行为问卷调查",
+            "en": "Household Water-Use Survey"
+          },
+          "role": {
+            "zh": "暑期研究助理，示例大学环境学院",
+            "en": "Summer research assistant, School of Environment, Example University"
+          },
+          "date": {
+            "zh": "2026.07 – 2026.08",
+            "en": "Jul 2026 – Aug 2026"
+          },
+          "points": [
+            {
+              "zh": "录入并核对纸质问卷 [[待补：份数]]，标出漏答和前后矛盾的记录，交课题组复核。",
+              "en": "Entered and checked paper questionnaires [[to add: number]]; flagged missing and inconsistent answers for team review."
+            },
+            {
+              "zh": "编写编码说明，统一开放题的归类方法，供后续录入的同学使用。",
+              "en": "Wrote a coding guide that standardised how open-ended answers were classified, used by later student assistants."
+            },
+            {
+              "zh": "用 Excel 汇总各题的回答比例，制成表格供课题组写报告。",
+              "en": "Summarised the percentage of each answer in Excel tables for the project report."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "projects",
+      "title": {
+        "zh": "课程项目",
+        "en": "Course Projects"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "校园垃圾分类观察",
+            "en": "Campus Waste-Sorting Observation"
+          },
+          "role": {
+            "zh": "《环境监测》课程项目，4 人小组",
+            "en": "Course project, Environmental Monitoring, team of 4"
+          },
+          "date": {
+            "zh": "2025.11",
+            "en": "Nov 2025"
+          },
+          "points": [
+            {
+              "zh": "在 4 个投放点连续观察 7 天，独立完成记录表设计和误投比例统计。",
+              "en": "Observed 4 collection points for 7 days; designed the recording sheet and calculated the share of misplaced items."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talks",
+      "title": {
+        "zh": "会议报告",
+        "en": "Presentations"
+      },
+      "items": [
+        {
+          "cite": {
+            "zh": "**林一**（2026）。校园绿化与夏季气温〔海报〕。学生研究展示会，示例大学环境学院，示例市。",
+            "en": "**Lin, Y.** (2026). Campus tree cover and summer temperature [Poster]. Student Research Showcase, School of Environment, Example University, Example City, China."
+          }
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "title": {
+        "zh": "技能",
+        "en": "Skills"
+      },
+      "rows": [
+        {
+          "label": {
+            "zh": "数据分析",
+            "en": "Data analysis"
+          },
+          "value": {
+            "zh": "R：均值比较和绘图，用于毕业论文；Excel：问卷录入和汇总",
+            "en": "R: group comparison and plotting, used in thesis; Excel: survey entry and summary tables"
+          }
+        },
+        {
+          "label": {
+            "zh": "野外工作",
+            "en": "Fieldwork"
+          },
+          "value": {
+            "zh": "气温监测点选址、温度计安装、逐日记录",
+            "en": "Site selection, thermometer installation and daily temperature recording"
+          }
+        },
+        {
+          "label": {
+            "zh": "语言",
+            "en": "Languages"
+          },
+          "value": {
+            "zh": "中文（母语）；英语 [[待补：考试名称、分数、日期]]",
+            "en": "Chinese (native); English [[to add: test, score and date]]"
+          }
+        }
+      ]
+    },
+    {
+      "type": "awards",
+      "title": {
+        "zh": "奖项",
+        "en": "Awards"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "二等奖学金，示例大学",
+            "en": "Second-Class Scholarship, Example University"
+          },
+          "date": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        }
+      ]
+    }
+  ]
+}

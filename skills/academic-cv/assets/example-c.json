@@ -1,0 +1,243 @@
+{
+  "name": {
+    "zh": "许言",
+    "en": "Yan Xu"
+  },
+  "contact": [
+    "yan.xu@example.com",
+    "+86 000 0000 0000",
+    {
+      "zh": "示例市",
+      "en": "Example City, China"
+    }
+  ],
+  "sections": [
+    {
+      "type": "interests",
+      "title": {
+        "zh": "研究兴趣",
+        "en": "Research Interests"
+      },
+      "text": {
+        "zh": "公交服务可靠性；乘客等待时间；刷卡数据在交通规划中的应用",
+        "en": "Bus service reliability; passenger waiting time; use of smart-card data in transport planning"
+      }
+    },
+    {
+      "type": "education",
+      "title": {
+        "zh": "教育背景",
+        "en": "Education"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "示例理工大学",
+            "en": "Example University of Technology"
+          },
+          "role": {
+            "zh": "交通工程，工学学士",
+            "en": "BEng in Transport Engineering"
+          },
+          "place": {
+            "zh": "示例市",
+            "en": "Example City, China"
+          },
+          "date": {
+            "zh": "2017.09 – 2021.06",
+            "en": "Sep 2017 – Jun 2021"
+          },
+          "points": [
+            {
+              "zh": "绩点：3.5/4.0",
+              "en": "GPA: 3.5/4.0"
+            },
+            {
+              "zh": "相关课程：交通规划、运筹学、概率统计、地理信息系统",
+              "en": "Relevant courses: Transport Planning, Operations Research, Probability and Statistics, Geographic Information Systems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "title": {
+        "zh": "研究经历",
+        "en": "Research Experience"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "公交晚点与乘客等待时间",
+            "en": "Bus Delays and Passenger Waiting Time"
+          },
+          "role": {
+            "zh": "独立研究，使用公开数据",
+            "en": "Independent research using open data"
+          },
+          "date": {
+            "zh": "2025.09 – 至今",
+            "en": "Sep 2025 – present"
+          },
+          "points": [
+            {
+              "zh": "研究公交晚点怎样改变乘客在站台的等待时间，重点看换乘站。",
+              "en": "Examines how bus delays change passenger waiting time at stops, with a focus on interchange stops."
+            },
+            {
+              "zh": "用 Python 清洗公开的刷卡和到站数据，覆盖 24 条线路、3 个月。",
+              "en": "Cleaned open smart-card and arrival data in Python, covering 24 routes over 3 months."
+            },
+            {
+              "zh": "建立回归模型，比较高峰和平峰时段晚点的影响，初步结果已写成工作论文。",
+              "en": "Built regression models comparing the effect of delays in peak and off-peak periods; drafted preliminary results as a working paper."
+            }
+          ]
+        },
+        {
+          "head": {
+            "zh": "公交换乘站的乘客满意度（毕业论文）",
+            "en": "Passenger Satisfaction at Bus Interchanges (Undergraduate Thesis)"
+          },
+          "role": {
+            "zh": "独立研究，示例理工大学交通学院",
+            "en": "Independent researcher, School of Transport, Example University of Technology"
+          },
+          "date": {
+            "zh": "2020.12 – 2021.05",
+            "en": "Dec 2020 – May 2021"
+          },
+          "points": [
+            {
+              "zh": "研究换乘距离和候车环境与乘客满意度的关系。",
+              "en": "Studied how transfer distance and waiting conditions relate to passenger satisfaction."
+            },
+            {
+              "zh": "设计问卷，在 5 个换乘站现场回收 286 份有效答卷。",
+              "en": "Designed a questionnaire and collected 286 valid responses in person at 5 interchange stations."
+            },
+            {
+              "zh": "用 SPSS 做回归分析，发现换乘步行距离的影响大于候车设施。",
+              "en": "Ran regression analysis in SPSS and found walking distance during transfer mattered more than waiting facilities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": {
+        "zh": "工作经历",
+        "en": "Professional Experience"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "示例交通咨询公司",
+            "en": "Example Transport Consulting"
+          },
+          "role": {
+            "zh": "数据分析师",
+            "en": "Data analyst"
+          },
+          "place": {
+            "zh": "示例市",
+            "en": "Example City, China"
+          },
+          "date": {
+            "zh": "2021.07 – 至今",
+            "en": "Jul 2021 – present"
+          },
+          "points": [
+            {
+              "zh": "为 6 个城市的公交线网调整项目处理客流数据，编写分析报告。",
+              "en": "Processed passenger-flow data and wrote analysis reports for bus network projects in 6 cities."
+            },
+            {
+              "zh": "访谈 18 名公交司机，整理晚点原因，用于线路时刻表调整建议。",
+              "en": "Conducted 18 semi-structured interviews with bus drivers on causes of delay to support timetable recommendations."
+            },
+            {
+              "zh": "编写 Python 脚本自动检查刷卡数据的缺失和重复记录。",
+              "en": "Wrote Python scripts that automatically check smart-card data for missing and duplicate records."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "publications",
+      "title": {
+        "zh": "论文",
+        "en": "Publications and Manuscripts"
+      },
+      "items": [
+        {
+          "cite": {
+            "zh": "**Xu, Y.** Bus delays and passenger waiting time at interchange stops: Evidence from smart-card data.（工作论文）",
+            "en": "**Xu, Y.** Bus delays and passenger waiting time at interchange stops: Evidence from smart-card data. Working paper."
+          }
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "title": {
+        "zh": "技能",
+        "en": "Skills"
+      },
+      "rows": [
+        {
+          "label": {
+            "zh": "数据分析",
+            "en": "Data analysis"
+          },
+          "value": {
+            "zh": "Python：pandas 清洗刷卡数据、回归分析；SPSS：问卷分析",
+            "en": "Python: smart-card data cleaning with pandas, regression; SPSS: survey analysis"
+          }
+        },
+        {
+          "label": {
+            "zh": "空间分析",
+            "en": "Spatial analysis"
+          },
+          "value": {
+            "zh": "QGIS：线路和站点制图",
+            "en": "QGIS: route and stop mapping"
+          }
+        },
+        {
+          "label": {
+            "zh": "语言",
+            "en": "Languages"
+          },
+          "value": {
+            "zh": "中文（母语）；英语 [[待补：考试名称、分数、日期]]",
+            "en": "Chinese (native); English [[to add: test, score and date]]"
+          }
+        }
+      ]
+    },
+    {
+      "type": "awards",
+      "title": {
+        "zh": "奖项",
+        "en": "Awards"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "优秀毕业生，示例理工大学",
+            "en": "Outstanding Graduate, Example University of Technology"
+          },
+          "date": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        }
+      ]
+    }
+  ]
+}

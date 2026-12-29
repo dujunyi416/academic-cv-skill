@@ -1,0 +1,292 @@
+{
+  "name": {
+    "zh": "周然",
+    "en": "Ran Zhou"
+  },
+  "contact": [
+    "ran.zhou@example.com",
+    "ORCID 0000-0000-0000-0000",
+    {
+      "zh": "示例市",
+      "en": "Example City, China"
+    }
+  ],
+  "sections": [
+    {
+      "type": "interests",
+      "title": {
+        "zh": "研究兴趣",
+        "en": "Research Interests"
+      },
+      "text": {
+        "zh": "老年人久坐行为；睡眠与体力活动；社区健康干预；纵向数据分析",
+        "en": "Sedentary behaviour in older adults; sleep and physical activity; community health interventions; longitudinal data analysis"
+      }
+    },
+    {
+      "type": "education",
+      "title": {
+        "zh": "教育背景",
+        "en": "Education"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "示例医科大学",
+            "en": "Example Medical University"
+          },
+          "role": {
+            "zh": "公共卫生，理学硕士",
+            "en": "MSc in Public Health"
+          },
+          "place": {
+            "zh": "示例市",
+            "en": "Example City, China"
+          },
+          "date": {
+            "zh": "2024.09 – 2027.06（预计）",
+            "en": "Sep 2024 – Jun 2027 (expected)"
+          },
+          "points": [
+            {
+              "zh": "绩点：3.7/4.0",
+              "en": "GPA: 3.7/4.0"
+            },
+            {
+              "zh": "学位论文：《社区老年人的久坐时间与睡眠质量》，导师：陈示例教授",
+              "en": "Thesis: “Sitting Time and Sleep Quality among Community-Dwelling Older Adults”; advisor: Prof. Shili Chen"
+            }
+          ]
+        },
+        {
+          "head": {
+            "zh": "示例大学",
+            "en": "Example University"
+          },
+          "role": {
+            "zh": "预防医学，医学学士",
+            "en": "Bachelor of Medicine in Preventive Medicine"
+          },
+          "place": {
+            "zh": "示例市",
+            "en": "Example City, China"
+          },
+          "date": {
+            "zh": "2019.09 – 2024.06",
+            "en": "Sep 2019 – Jun 2024"
+          },
+          "points": [
+            {
+              "zh": "均分：88/100；毕业论文：《社区步行环境与老年人外出频率》",
+              "en": "Average mark: 88/100; thesis: “Neighbourhood Walkability and Outings among Older Adults”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "publications",
+      "title": {
+        "zh": "论文",
+        "en": "Publications and Manuscripts"
+      },
+      "items": [
+        {
+          "cite": {
+            "zh": "**Zhou, R.**, & Chen, S. (2026). Sitting time and sleep quality among community-dwelling older adults: A cross-sectional study. Example Journal of Public Health, 12(3), 45–56.",
+            "en": "**Zhou, R.**, & Chen, S. (2026). Sitting time and sleep quality among community-dwelling older adults: A cross-sectional study. Example Journal of Public Health, 12(3), 45–56."
+          }
+        },
+        {
+          "cite": {
+            "zh": "Li, M., **Zhou, R.**, & Chen, S. Community walking groups and daily sitting time: An 8-week pilot study.（审稿中）",
+            "en": "Li, M., **Zhou, R.**, & Chen, S. Community walking groups and daily sitting time: An 8-week pilot study. Manuscript under review."
+          }
+        },
+        {
+          "cite": {
+            "zh": "**Zhou, R.** Changes in sitting time after retirement.（撰写中）",
+            "en": "**Zhou, R.** Changes in sitting time after retirement. Manuscript in preparation."
+          }
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "title": {
+        "zh": "研究经历",
+        "en": "Research Experience"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "社区老年人的久坐时间与睡眠质量（硕士论文）",
+            "en": "Sitting Time and Sleep Quality in Older Adults (Master’s Thesis)"
+          },
+          "role": {
+            "zh": "主要研究者，示例医科大学公共卫生学院",
+            "en": "Lead student researcher, School of Public Health, Example Medical University"
+          },
+          "date": {
+            "zh": "2025.03 – 至今",
+            "en": "Mar 2025 – present"
+          },
+          "points": [
+            {
+              "zh": "研究社区老年人的日均久坐时间与睡眠质量是否相关。",
+              "en": "Examines whether daily sitting time is associated with sleep quality among community-dwelling older adults."
+            },
+            {
+              "zh": "在 6 个社区招募 312 名参与者，用加速度计连续 7 天记录活动。",
+              "en": "Recruited 312 participants in 6 communities and recorded activity with accelerometers for 7 consecutive days."
+            },
+            {
+              "zh": "独立完成数据清洗，在 Stata 中建立多元回归模型，控制年龄、慢性病和用药情况。",
+              "en": "Cleaned the data and built multiple regression models in Stata, adjusting for age, chronic conditions and medication."
+            },
+            {
+              "zh": "发现久坐时间较长者睡眠质量评分较差，结果已发表 1 篇论文。",
+              "en": "Found poorer sleep quality scores among participants with longer sitting time; results published in 1 article."
+            }
+          ]
+        },
+        {
+          "head": {
+            "zh": "社区步行小组试点干预",
+            "en": "Community Walking Group Pilot Intervention"
+          },
+          "role": {
+            "zh": "研究助理，导师：陈示例教授",
+            "en": "Research assistant to Prof. Shili Chen"
+          },
+          "date": {
+            "zh": "2024.10 – 2025.02",
+            "en": "Oct 2024 – Feb 2025"
+          },
+          "points": [
+            {
+              "zh": "参与为期 8 周的试点，观察步行小组能否减少老年人的久坐时间。",
+              "en": "Contributed to an 8-week pilot testing whether walking groups reduce sitting time among older adults."
+            },
+            {
+              "zh": "负责 64 名参与者的招募、知情同意和前后两次测量。",
+              "en": "Managed recruitment, informed consent and pre- and post-intervention measurement for 64 participants."
+            },
+            {
+              "zh": "整理随访记录，撰写论文的方法部分，论文目前审稿中。",
+              "en": "Compiled follow-up records and drafted the methods section of a manuscript now under review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talks",
+      "title": {
+        "zh": "会议报告",
+        "en": "Presentations"
+      },
+      "items": [
+        {
+          "cite": {
+            "zh": "**周然**（2026）。社区老年人的久坐时间与睡眠质量〔口头报告〕。示例公共卫生学术年会，示例市。",
+            "en": "**Zhou, R.** (2026). Sitting time and sleep quality among community-dwelling older adults [Oral presentation]. Example Annual Conference on Public Health, Example City, China."
+          }
+        }
+      ]
+    },
+    {
+      "type": "teaching",
+      "title": {
+        "zh": "教学",
+        "en": "Teaching"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "流行病学基础，助教",
+            "en": "Introduction to Epidemiology, Teaching Assistant"
+          },
+          "date": {
+            "zh": "2025.09 – 2026.01",
+            "en": "Sep 2025 – Jan 2026"
+          },
+          "points": [
+            {
+              "zh": "为 60 名本科生主持每周习题课，批改作业并答疑。",
+              "en": "Led weekly tutorials, marked assignments and held office hours for 60 undergraduate students."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "title": {
+        "zh": "技能",
+        "en": "Skills"
+      },
+      "rows": [
+        {
+          "label": {
+            "zh": "统计软件",
+            "en": "Statistics"
+          },
+          "value": {
+            "zh": "Stata：回归和纵向数据分析；R：数据清洗和绘图",
+            "en": "Stata: regression and longitudinal analysis; R: data cleaning and plotting"
+          }
+        },
+        {
+          "label": {
+            "zh": "研究方法",
+            "en": "Methods"
+          },
+          "value": {
+            "zh": "问卷设计、加速度计测量、参与者招募与随访",
+            "en": "Questionnaire design, accelerometer measurement, participant recruitment and follow-up"
+          }
+        },
+        {
+          "label": {
+            "zh": "语言",
+            "en": "Languages"
+          },
+          "value": {
+            "zh": "中文（母语）；英语：雅思 7.0（2026.05）",
+            "en": "Chinese (native); English: IELTS 7.0 (May 2026)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "awards",
+      "title": {
+        "zh": "奖项",
+        "en": "Awards"
+      },
+      "items": [
+        {
+          "head": {
+            "zh": "研究生学业一等奖学金，示例医科大学（前 10%）",
+            "en": "First-Class Graduate Scholarship, Example Medical University (top 10%)"
+          },
+          "date": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "head": {
+            "zh": "优秀毕业论文，示例大学",
+            "en": "Outstanding Undergraduate Thesis, Example University"
+          },
+          "date": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        }
+      ]
+    }
+  ]
+}
