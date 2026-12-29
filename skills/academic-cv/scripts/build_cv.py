@@ -1,7 +1,9 @@
 """检查 cv.json，排成中英文两版学术 CV：Word、PDF，外加并排预览的网页。
 
   python build_cv.py cv.json 输出文件夹
-  python build_cv.py cv.json --check      只检查，不出文件
+  python build_cv.py cv.json --check                                      只检查，不出文件
+  python build_cv.py cv-学校.json 输出文件夹 --school school.json --base cv.json
+                                                                          按梦校要求排版，出核对表，和底稿比对
 
 文字里 [[……]] 是待补（会标黄），**……** 是加粗（引用里自己的名字）。
 有「要改」的问题时退出码是 1，文件照样生成，方便对着看。
@@ -9,6 +11,7 @@
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
@@ -19,6 +22,8 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+import school as target
 
 LANGS = ("zh", "en")
 MARK = re.compile(r"(\[\[.+?\]\]|\*\*.+?\*\*)")
@@ -96,10 +101,6 @@ def review(cv: dict) -> tuple[list[tuple[str, str, str, str]], list[str], list[s
     """返回 (字数表, 要改, 提醒)。"""
     table, must, hints = [], [], []
 
-    def numbers(text: str) -> list[str]:
-        text = re.sub(r"(?<=\d),(?=\d{3})", "", text)
-        return sorted(re.findall(r"\d+(?:\.\d+)?", re.sub(r"\b(\d{4})\.\d{1,2}(?!\d)", r"\1", text)))  # 2026.05 只比年份
-
     def measure(name: str, text: dict, limits) -> None:
         cells = []
         for lang, (low, high) in zip(LANGS, limits):
@@ -150,6 +151,26 @@ def review(cv: dict) -> tuple[list[tuple[str, str, str, str]], list[str], list[s
     return table, must, hints
 
 
+def numbers(text: str) -> list[str]:
+    text = re.sub(r"(?<=\d),(?=\d{3})", "", text)
+    return sorted(re.findall(r"\d+(?:\.\d+)?", re.sub(r"\b(\d{4})\.\d{1,2}(?!\d)", r"\1", text)))  # 2026.05 只比年份
+
+
+def against_base(cv: dict, base: dict) -> list[str]:
+    """定制版和底稿比：只许改先后和详略，不许多出数字、经历和论文。"""
+    found = []
+    for lang in LANGS:
+        known = set(numbers(" ".join(say(n, lang) for n in texts(base))))
+        for node in texts(cv):
+            extra = [n for n in numbers(say(node, lang)) if n not in known]
+            if extra:
+                found.append(f"底稿里没有的数字 {'、'.join(extra)}：{say(node, lang)[:36]}")
+    keep = lambda doc, key: {plain(say(i[key], "zh")) for s in doc.get("sections", []) for i in s.get("items", []) if key in i and s.get("type") != "referees"}
+    for key, label in (("head", "经历"), ("cite", "论文或报告")):
+        found += [f"底稿里没有的{label}：{x[:36]}" for x in sorted(keep(cv, key) - keep(base, key))]
+    return found
+
+
 def gaps(cv: dict) -> list[str]:
     found = [g for node in texts(cv) for g in re.findall(r"\[\[(.+?)\]\]", say(node, "zh"))]
     return [re.sub(r"^待补[：:]\s*", "", g) for g in found]
@@ -185,13 +206,22 @@ li { margin: 0 0 1pt; padding-left: 1pt; break-inside: avoid; }
 mark { background: #ffec99; color: inherit; padding: 0 1.5pt; }
 """
 
-# 最后一页只剩几行时收紧一档：10 号字、边距 3/4 英寸，还在常见 CV 规范以内
-TIGHT = """
-@page { margin: 19.05mm; }
-.cv { font-size: 10pt; line-height: 1.22; } .cv[lang=zh] { line-height: 1.4; }
-h2 { font-size: 10pt; margin: 8.5pt 0 3.5pt; } .cv[lang=zh] h2 { font-size: 10.5pt; }
-.item { margin-bottom: 4pt; } .cite { margin-bottom: 2.5pt; }
+
+def style_css(style: dict) -> str:
+    """在默认样式上盖一层：纸张、字体、字号、边距、行距；tight 是收紧一档。"""
+    (width, height), size, margin = target.PAPERS[style["paper"]], style["size"], style["margin"]
+    font = re.sub(r"[^\w -]", "", style["font"])
+    tight = style["tight"]
+    line_en, line_zh = (style["line"],) * 2 if style["line"] else (1.22, 1.4) if tight else (1.32, 1.5)
+    css = f"""
+@page {{ size: {width}mm {height}mm; margin: {margin:.2f}mm; }}
+.cv {{ font-family: "{font}", "Times New Roman", serif; font-size: {size:g}pt; line-height: {line_en}; }}
+.cv[lang=zh] {{ line-height: {line_zh}; }}
+h2 {{ font-size: {size:g}pt; }} .cv[lang=zh] h2 {{ font-size: {size + .5:g}pt; }}
+@media screen {{ .sheet {{ width: {width}mm !important; min-height: {height}mm !important; padding: {margin:.2f}mm !important; }} }}
 """
+    return css + ("h2 { margin: 8.5pt 0 3.5pt; } .item { margin-bottom: 4pt; } .cite { margin-bottom: 2.5pt; }" if tight else "")
+
 
 PREVIEW = """
 @media screen {
@@ -265,7 +295,7 @@ def browsers() -> list[str]:
     return [str(p) for p in spots if p.is_file()] + [n for n in named if n]
 
 
-def to_pdf(source: str, target: Path, exe: str, wait: float = 20) -> bool:
+def to_pdf(source: str, path: Path, exe: str, wait: float = 20) -> bool:
     """让浏览器在后台打印；PDF 一写完就收工，不等浏览器自己退出（有时它不退）。"""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         src, out = Path(tmp).resolve() / "cv.html", Path(tmp).resolve() / "cv.pdf"
@@ -290,7 +320,7 @@ def to_pdf(source: str, target: Path, exe: str, wait: float = 20) -> bool:
             proc.kill()
         if not (out.is_file() and out.stat().st_size):
             return False
-        shutil.copyfile(out, target)
+        shutil.copyfile(out, path)
         return True
 
 
@@ -300,26 +330,29 @@ def pages(pdf: Path) -> int:
 
 # ---- Word ----
 
-def to_docx(cv: dict, lang: str, target: Path, tight: bool = False) -> None:
+def to_docx(cv: dict, lang: str, path: Path, style: dict) -> None:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Mm, Pt
 
-    zh = lang == "zh"
+    zh, tight = lang == "zh", style["tight"]
     doc = Document()
     sec = doc.sections[0]
-    sec.page_width, sec.page_height = Mm(210), Mm(297)
-    sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Mm(19.05 if tight else 20)
+    sec.page_width, sec.page_height = (Mm(x) for x in target.PAPERS[style["paper"]])
+    sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Mm(style["margin"])
     sec.header_distance = Mm(11)
     width = sec.page_width - sec.left_margin - sec.right_margin
 
     base = doc.styles["Normal"]
-    base.font.name, base.font.size = "Times New Roman", Pt(10 if tight else 10.5)
+    base.font.name, base.font.size = style["font"], Pt(style["size"])
     base._element.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), "SimSun")
     base.paragraph_format.space_before = base.paragraph_format.space_after = Pt(0)
-    base.paragraph_format.line_spacing = Pt(14 if tight else 15.5) if zh else (1.0 if tight else 1.08)  # 中文字体在各软件里行高不一样，用固定值
+    if zh:  # 中文字体在各软件里行高不一样，用固定值
+        base.paragraph_format.line_spacing = Pt(style["size"] * (style["line"] * 1.17 if style["line"] else 1.4 if tight else 1.48))
+    else:
+        base.paragraph_format.line_spacing = style["line"] or (1.0 if tight else 1.08)
 
     def element(tag: str, **values: str):
         node = OxmlElement(tag)
@@ -382,7 +415,7 @@ def to_docx(cv: dict, lang: str, target: Path, tight: bool = False) -> None:
 
     for section in cv.get("sections", []):
         title, text = para(before=8 if tight else 11, after=3 if tight else 4, keep=True), say(section["title"], lang)
-        write(title, text if zh else text.upper(), size=11 if zh else 10.5, bold=True, spacing=20 if zh else 10)
+        write(title, text if zh else text.upper(), size=style["size"] + (.5 if zh else 0), bold=True, spacing=20 if zh else 10)
         border = OxmlElement("w:pBdr")
         border.append(element("w:bottom", val="single", sz="6", space="1", color="000000"))
         title._p.get_or_add_pPr().insert_element_before(
@@ -416,7 +449,7 @@ def to_docx(cv: dict, lang: str, target: Path, tight: bool = False) -> None:
             write(par, say(row["value"], lang))
     doc.core_properties.author = plain(say(cv["name"], lang))
     doc.core_properties.title = "学术 CV" if zh else "Curriculum Vitae"
-    doc.save(target)
+    doc.save(path)
 
 
 def stem(cv: dict, lang: str) -> str:
@@ -425,8 +458,10 @@ def stem(cv: dict, lang: str) -> str:
     return re.sub(r"\s+", "_", name) + ("_学术CV" if lang == "zh" else "_CV")
 
 
-def report(cv: dict) -> int:
+def report(cv: dict, base: dict | None) -> int:
     table, must, hints = review(cv)
+    if base:
+        must += against_base(cv, base)
     if table:
         print("字数（括号里是参考范围）")
         for name, zh, en in table:
@@ -438,43 +473,86 @@ def report(cv: dict) -> int:
     return len(must)
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print(__doc__)
-        return 2
-    cv = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
-    problems = report(cv)
-    if argv[1] == "--check":
-        return 1 if problems else 0
-    out, made = Path(argv[1]), []
-    out.mkdir(parents=True, exist_ok=True)
+def build(cv: dict, out: Path, wish: dict | None) -> tuple[list[str], dict]:
+    """出 Word、PDF 和预览。返回文件名，以及核对要用的事实（以英文版为准，交给学校的是它）。"""
+    made, styles, facts = [], {}, {"pages": 0, "mb": 0.0, "has_pdf": False, "has_docx": False}
     for lang in LANGS:
-        name, tight = stem(cv, lang), False
+        name, style = stem(cv, lang), target.layout(wish)
+        if lang == "en":
+            name = target.file_stem(wish, plain(say(cv["name"], "en"))) or name
+            facts["stem"] = name
         pdf, spare = out / f"{name}.pdf", out / f".{name}.pdf"
 
-        def render(target: Path, extra: str = "") -> bool:
-            source = page(cv_html(cv, lang), name, running(cv, lang), extra, lang)
-            return any(to_pdf(source, target, exe) for exe in browsers())
+        def render(path: Path, how: dict) -> bool:
+            source = page(cv_html(cv, lang), name, running(cv, lang), style_css(how), lang)
+            return any(to_pdf(source, path, exe) for exe in browsers())
 
-        if render(pdf):
-            n = pages(pdf)
-            if n > 1 and render(spare, TIGHT) and pages(spare) < n:  # 收紧能少一页才收紧
-                tight, n = True, pages(spare)
+        if render(pdf, style):
+            n, small = pages(pdf), target.tighter(style)
+            if n > 1 and render(spare, small) and pages(spare) < n:  # 收紧能少一页才收紧
+                style, n = small, pages(spare)
                 shutil.copyfile(spare, pdf)
             spare.unlink(missing_ok=True)
             made.append(f"{name}.pdf（{n} 页）")
+            if lang == "en":
+                facts.update(pages=n, mb=pdf.stat().st_size / 1e6, has_pdf=True)
         try:
-            to_docx(cv, lang, out / f"{name}.docx", tight)
+            to_docx(cv, lang, out / f"{name}.docx", style)
             made.append(f"{name}.docx")
+            facts["has_docx"] = True
         except ImportError:
             print("没出 Word：先运行 pip install python-docx，再来一次。")
+        styles[lang] = style
     sheets = "".join(f'<div class="sheet">{cv_html(cv, lang)}</div>' for lang in LANGS)
-    (out / "预览.html").write_text(page(f"<main>{sheets}</main>", "学术 CV 预览", extra=PREVIEW), encoding="utf-8")
-    print("做好了：" + "、".join([*made, "预览.html"]))
-    if not any(".pdf" in m for m in made):
+    (out / "预览.html").write_text(page(f"<main>{sheets}</main>", "学术 CV 预览", extra=PREVIEW + style_css(styles["en"])), encoding="utf-8")
+    facts["style"] = styles["en"]
+    return [*made, "预览.html"], facts
+
+
+def check_school(cv: dict, wish: dict, facts: dict, out: Path) -> int:
+    """按学校要求逐条核对，写核对表。返回不符合的条数。"""
+    sections = cv.get("sections", [])
+    prose = [say(n, "en") for s in sections for i in s.get("items", []) for n in texts(i.get("points", []))]
+    prose += [say(n, "en") for s in sections for n in texts([s.get("text"), s.get("rows", [])])]
+    facts.update(sections=[s.get("type", "") for s in sections], spelling=target.spelling(wish, prose),
+                 referees=sum(len(s.get("items", [])) for s in sections if s.get("type") == "referees"))
+    rows = target.compare(wish, facts)
+    (out / "学校要求核对表.html").write_text(target.sheet(wish, rows), encoding="utf-8")
+    print(f"学校要求：{wish['name']['zh']} {wish['program']['zh']}，查于 {wish.get('checked', '没写日期')}")
+    for row in rows:
+        print(f"  [{row['state']}] {row['name']}（{row['level']}）：{row['says']} 现在：{row['mine']}")
+    return sum(row["state"] == "不符合" for row in rows)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="检查 cv.json，排成中英文两版学术 CV")
+    parser.add_argument("cv")
+    parser.add_argument("out", nargs="?")
+    parser.add_argument("--check", action="store_true", help="只检查，不出文件")
+    parser.add_argument("--school", help="梦校要求 school.json")
+    parser.add_argument("--base", help="底稿 cv.json，用来确认定制版没有多出内容")
+    args = parser.parse_args(argv)
+    if not args.check and not args.out:
+        parser.error("要写输出文件夹，或者加 --check")
+    read = lambda path: json.loads(Path(path).read_text(encoding="utf-8")) if path else None
+    cv, wish, base = read(args.cv), read(args.school), read(args.base)
+    problems = report(cv, base)
+    if args.check:
+        return 1 if problems else 0
+    out = target.folder(Path(args.out), wish) if wish else Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    made, facts = build(cv, out, wish)
+    if wish:
+        problems += check_school(cv, wish, facts, out)
+        made.append("学校要求核对表.html")
+    print(f"做好了，在 {out}：" + "、".join(made))
+    if not facts["has_pdf"]:
         print("没出 PDF：打开 预览.html，按 Ctrl+P 另存为 PDF。")
     return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except target.SchoolError as error:
+        sys.exit(f"school.json 要改：{error}")

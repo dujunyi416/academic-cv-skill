@@ -1,0 +1,20 @@
+{
+  "name": {"zh": "密歇根大学", "en": "University of Michigan"},
+  "program": {"zh": "机器人学 研究生项目", "en": "Robotics Graduate Program"},
+  "country": "US",
+  "entry": "页面没写年份",
+  "checked": "2026-12-30",
+  "requirements": [
+    {"rule": "cv", "value": "required", "level": "必须", "says": "所有申请人都要交简历或 CV，研究型项目通常更看重 CV。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"},
+    {"rule": "max_pages", "value": 4, "level": "必须", "says": "最多 4 页。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"},
+    {"rule": "format", "value": "PDF", "level": "必须", "says": "交 PDF。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"},
+    {"rule": "file_name", "value": "{last}_{first}_CV", "level": "必须", "says": "文件名用「姓_名_CV」。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"},
+    {"rule": "sections", "value": ["education", "research", "work", "teaching", "awards", "skills", "publications"], "level": "建议", "says": "建议有教育、研究、工作、教学、奖项、技能、论文等栏目，有才写。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"},
+    {"rule": "font", "level": "没写"},
+    {"rule": "font_size", "level": "没写"},
+    {"rule": "margin_in", "level": "没写"},
+    {"rule": "referees", "level": "没写", "says": "CV 说明页没提，推荐信另有页面，要单独查。"},
+    {"rule": "other", "level": "必须", "says": "网上提交以后，CV 不能再改。", "source": "https://robotics.umich.edu/academics/graduate/admissions/resume-curriculum-vitae/"}
+  ],
+  "fit": []
+}

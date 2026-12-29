@@ -1,0 +1,25 @@
+{
+  "name": {"zh": "曼彻斯特大学", "en": "University of Manchester"},
+  "program": {"zh": "环境科学 MPhil / PhD", "en": "MPhil/PhD Environmental Science"},
+  "country": "UK",
+  "entry": "2027",
+  "checked": "2026-12-30",
+  "requirements": [
+    {"rule": "cv", "value": "required", "level": "必须", "says": "申请材料清单里有 CV。", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/"},
+    {"rule": "sections", "value": ["education", "research"], "level": "必须", "says": "CV 要概括学业记录，突出能说明研究潜力的经历。", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/"},
+    {"rule": "referees", "value": {"count": 2, "on_cv": false}, "level": "必须", "says": "要两位学术推荐人的姓名和联系方式，由学校去联系。", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/"},
+    {"rule": "max_pages", "level": "没写"},
+    {"rule": "font", "level": "没写"},
+    {"rule": "font_size", "level": "没写"},
+    {"rule": "margin_in", "level": "没写"},
+    {"rule": "file_name", "level": "没写"},
+    {"rule": "other", "level": "必须", "says": "另交 1～2 页个人陈述，写动机、感兴趣的研究方向、以往研究的主要发现和掌握的方法。", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/"},
+    {"rule": "other", "level": "建议", "says": "申请前先联系目标导师，讨论自己是否合适。", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/"}
+  ],
+  "fit": [
+    {"wants": "能说明研究潜力的经历", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/", "evidence": "毕业论文从选点、测量到分析都是独立完成", "where": "研究经历第一段"},
+    {"wants": "以往研究的发现和掌握的方法", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/application-and-selection/", "evidence": "12 个监测点的气温对比，用 R 分析", "where": "研究经历第一段、技能"},
+    {"wants": "环境与社会方向", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/", "evidence": "居民用水行为问卷，负责录入、编码和汇总", "where": "研究经历第二段"},
+    {"wants": "空气和水质、污染治理", "source": "https://www.manchester.ac.uk/study/postgraduate-research/programmes/list/11063/phd-mphil-environmental-science/", "evidence": "暂时没有直接经历，只有环境监测课程（90 分）。可以在个人陈述里说明想往这个方向学什么", "where": "教育背景的相关课程"}
+  ]
+}
